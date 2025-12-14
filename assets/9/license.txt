@@ -1,0 +1,11 @@
+Model Information:
+* title:	Digimon フレイドラモン FLADRAMON
+* source:	https://sketchfab.com/3d-models/digimon-fladramon-054912494de0414abdb432d6ee8956cf
+* author:	kishi (https://sketchfab.com/ash.takafumi)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Digimon フレイドラモン FLADRAMON" (https://sketchfab.com/3d-models/digimon-fladramon-054912494de0414abdb432d6ee8956cf) by kishi (https://sketchfab.com/ash.takafumi) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

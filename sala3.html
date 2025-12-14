@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sala 3</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #hud {
+      position: fixed; top: 20px; left: 20px; z-index: 10;
+      color: #00FF00; font-family: monospace; font-size: 16px;
+      background: rgba(0,0,0,0.5); padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    WASD: Mover | ESPACIO: Saltar<br>
+    MONEDAS: <span id="score">0</span>
+  </div>
+  <a-scene physics="gravity: -9.8; debug: false" background="color: #222" shadow="type: pcfsoft">
+    <a-assets>
+        <audio id="snd-coin" src="Mario Coin Sound - Sound Effect (HD) [mQSmVZU5EL4].mp3"></audio>
+        <img id="tex-wall" src="https://raw.githubusercontent.com/aframevr/sample-assets/master/assets/images/bricks/brick_diffuse.jpg" crossorigin="anonymous">
+        <canvas id="floor-canvas" width="256" height="256"></canvas>
+        <a-asset-item id="coin-model" src="assets/monedamario/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-8" src="assets/8/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-9" src="assets/9/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-10" src="assets/10/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-11" src="assets/11/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-12" src="assets/12/scene.gltf"></a-asset-item>
+      <a-asset-item id="model-13" src="assets/13/scene.gltf"></a-asset-item>
+    </a-assets>
+    <a-sky color="#87CEEB"></a-sky>
+    <a-sphere id="sun" color="yellow" radius="5" position="50 100 -50" material="emissive: yellow; emissiveIntensity: 1"></a-sphere>
+    <a-light type="ambient" color="#444"></a-light>
+    <a-light type="directional" position="-1 4 2" intensity="0.8" castShadow="true" shadow-mapSizeHeight="2048" shadow-mapSizeWidth="2048"></a-light>
+    <a-box position="0 0 0" width="25" height="0.1" depth="25" static-body shadow="receive: true"
+           material="src: #floor-canvas; repeat: 25 25; roughness: 1; metalness: 0"></a-box>
+    <a-box position="-6 2.5 -12.5" width="13" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 6 4; roughness: 0.9; color: #FFF; normal-scale: 1 1"></a-box>
+    <a-box position="9 2.5 -12.5" width="7" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 3 4; roughness: 0.9; color: #FFF; normal-scale: 1 1"></a-box>
+    <a-box position="3 4 -12.5" width="5" height="2" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 2 1; roughness: 0.9; color: #FFF; normal-scale: 1 1"></a-box>
+    <a-box position="-8.5 2.5 12.5" width="8" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 4 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="8.5 2.5 12.5" width="8" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 4 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="0 4 12.5" width="9" height="2" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 4 1; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="-12.5 2.5 0" width="0.5" height="5" depth="25" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 10 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="12.5 2.5 0" width="0.5" height="5" depth="25" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 10 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="0 5 0" width="25" height="0.5" depth="25" color="#444" static-body shadow="cast: true; receive: true"></a-box>
+    <a-entity position="0 4 0">
+       <a-light type="point" color="#FFF" intensity="1.5" distance="25" decay="2" castShadow="true" shadow-mapSizeHeight="1024" shadow-mapSizeWidth="1024"></a-light>
+       <a-cylinder color="#FFD700" height="0.1" radius="0.5" position="0 0.2 0"></a-cylinder>
+       <a-sphere color="#FFF" radius="0.3" position="0 0 0" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+    </a-entity>
+    <a-box position="0.5 7.5 -15" width="0.5" height="15" depth="5" static-body color="#333"></a-box>
+    <a-box position="5.5 7.5 -15" width="0.5" height="15" depth="5" static-body color="#333"></a-box>
+    <a-box position="3 7.5 -17.5" width="5.5" height="15" depth="0.5" static-body color="#333"></a-box>
+    <a-box id="elevator-floor" position="3 0.1 -15" width="4" height="0.5" depth="4" color="#888"
+           kinematic-body elevator-logic>
+        <a-box width="0.2" height="2" depth="4" position="-1.9 1.25 0" color="#555" material="opacity: 0.5; transparent: true"></a-box>
+        <a-box width="0.2" height="2" depth="4" position="1.9 1.25 0" color="#555" material="opacity: 0.5; transparent: true"></a-box>
+        <a-box width="4" height="2" depth="0.2" position="0 1.25 -1.9" color="#555" material="opacity: 0.5; transparent: true"></a-box>
+        <a-cylinder id="elevator-button" position="1.5 0.5 1.5" radius="0.2" height="0.5" color="green" static-body>
+            <a-text value="PULSAR" position="0 0.5 0" align="center" color="#FFF" rotation="0 180 0" scale="2 2 2"></a-text>
+        </a-cylinder>
+        <a-text value="SUBIR AL SOLARIUM" position="0 2 0" align="center" color="#000" rotation="0 180 0" scale="2 2 2"></a-text>
+    </a-box>
+    <a-cylinder position="3 1 -14" radius="0.1" height="2" color="#8B4513" static-body></a-cylinder>
+    <a-box position="3 2.3 -14" width="3" height="1.5" depth="0.1" color="#FF4444">
+      <a-text value="FUERA DE SERVICIO" position="0 0 0.1" align="center" color="#FFF" scale="1.5 1.5 1.5"></a-text>
+    </a-box>
+    <a-box position="3 15 -15" width="10" height="0.1" depth="10" static-body color="#4CAF50" shadow="receive: true"></a-box>
+    <a-box position="3 15.5 -10" width="10" height="1" depth="0.1" static-body color="#FFF"></a-box>
+    <a-box position="3 15.5 -20" width="10" height="1" depth="0.1" static-body color="#FFF"></a-box>
+    <a-box position="-2 15.5 -15" width="0.1" height="1" depth="10" static-body color="#FFF"></a-box>
+    <a-box position="8 15.5 -15" width="0.1" height="1" depth="10" static-body color="#FFF"></a-box>
+    <a-box id="door-sala2" position="-4 1 12.5" depth="1" width="4" height="2" 
+           material="opacity: 0.5; color: blue; transparent: true"
+           static-body="isTrigger: true"></a-box>
+    <a-text value="VOLVER SALA 2" position="-4 2 11.5" align="center" color="#FFF" rotation="0 180 0"></a-text>
+    <a-box id="door-final" position="4 1 12.5" depth="1" width="4" height="2" 
+           material="opacity: 0.5; color: red; transparent: true"
+           static-body="isTrigger: true"></a-box>
+    <a-text value="SALIDA" position="4 2 11.5" align="center" color="#FFF" rotation="0 180 0"></a-text>
+    <a-entity id="player"
+              position="0 1.6 0"
+              geometry="primitive: cylinder; height: 1.8; radius: 0.5"
+              material="opacity: 0; transparent: true"
+              dynamic-body="shape: cylinder; mass: 70; linearDamping: 0.99"
+          fps-controller
+          coin-collector
+          door-handler
+          sound__coin="src: #snd-coin; poolSize: 5"
+          sound__jump="src: #snd-jump"
+          sound__impact="src: #snd-impact"
+              shadow="cast: true">
+        <a-entity camera position="0 0.6 0" look-controls></a-entity>
+    </a-entity>
+    <a-entity id="sala3-gallery">
+      <a-entity position="0 2.9 -8" static-body shadow="cast: true">
+        <a-entity scale="0.5 0.5 0.5">
+          <a-gltf-model src="#model-8"></a-gltf-model>
+        </a-entity>
+      </a-entity>
+      <a-entity position="8 1.2 -3" static-body shadow="cast: true">
+        <a-entity scale="1 1 1">
+          <a-gltf-model src="#model-10"></a-gltf-model>
+        </a-entity>
+      </a-entity>
+      <a-entity position="0 0.2 7" static-body shadow="cast: true">
+        <a-entity scale="1 1 1">
+          <a-gltf-model src="#model-11"></a-gltf-model>
+        </a-entity>
+      </a-entity>
+      <a-entity position="-8 0.2 8" static-body shadow="cast: true">
+        <a-entity scale="0.95 0.95 0.95">
+          <a-gltf-model src="#model-12"></a-gltf-model>
+        </a-entity>
+      </a-entity>
+      <a-entity id="model-13-placed" position="0 0.2 0" static-body shadow="cast: true">
+        <a-entity scale="0.05 0.05 0.05">
+          <a-gltf-model src="#model-13"></a-gltf-model>
+        </a-entity>
+      </a-entity>
+    </a-entity>
+    <a-entity id="coins-container">
+      <a-entity class="coin" position="0 1.0 -3" static-body="shape: sphere; sphereRadius: 0.6; isTrigger: true" shadow="cast: true">
+        <a-gltf-model src="#coin-model" scale="0.1 0.1 0.1" animation="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear"></a-gltf-model>
+      </a-entity>
+    </a-entity>
+  </a-scene>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialScore = parseInt(urlParams.get('score')) || 0;
+    document.getElementById('score').innerText = initialScore;
+    window.addEventListener('load', function generateFloorTexture() {
+        var canvas = document.getElementById('floor-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var width = canvas.width;
+        var height = canvas.height;
+        ctx.fillStyle = '#800020';
+        ctx.fillRect(0, 0, width, height);
+        for (var x = 0; x < width; x+=2) {
+            for (var y = 0; y < height; y+=2) {
+                var noise = Math.random() * 20 - 10; 
+                var r = 128 + noise;
+                var g = 0 + Math.abs(noise);
+                var b = 32 + Math.abs(noise);
+                ctx.fillStyle = 'rgb(' + Math.floor(r) + ',' + Math.floor(g) + ',' + Math.floor(b) + ')';
+                ctx.fillRect(x, y, 2, 2);
+            }
+        }
+        var floorEl = document.querySelector('a-box[material*="floor-canvas"]');
+        if (floorEl && floorEl.components && floorEl.components.material) { 
+            floorEl.components.material.material.map.needsUpdate = true;
+        }
+    });
+    AFRAME.registerComponent('fps-controller', {
+      init: function () {
+        this.input = { x: 0, z: 0, jump: false };
+        this.speed = 4; 
+        this.jumpForce = 6; 
+        window.addEventListener('keydown', (e) => {
+          if(e.key === 'w') this.input.z = -1;
+          if(e.key === 's') this.input.z = 1;
+          if(e.key === 'a') this.input.x = -1;
+          if(e.key === 'd') this.input.x = 1;
+          if(e.code === 'Space') this.tryJump();
+        });
+        window.addEventListener('keyup', (e) => {
+          if(e.key === 'w' || e.key === 's') this.input.z = 0;
+          if(e.key === 'a' || e.key === 'd') this.input.x = 0;
+        });
+        this.el.addEventListener('body-loaded', () => {
+           if(this.el.body) {
+             this.el.body.angularFactor.set(0, 0, 0);
+           }
+        });
+      },
+      tryJump: function() {
+        if(!this.el.body) return;
+        if(Math.abs(this.el.body.velocity.y) < 0.5) {
+          this.el.body.velocity.y = this.jumpForce;
+          this.el.components['sound__jump'].playSound();
+        }
+      },
+      tick: function (t, dt) {
+        if (!this.el.body) return;
+        let rotation = this.el.querySelector('[camera]').object3D.rotation.y;
+        let x = this.input.x * Math.cos(rotation) + this.input.z * Math.sin(rotation);
+        let z = this.input.z * Math.cos(rotation) - this.input.x * Math.sin(rotation);
+        const targetVx = x * this.speed;
+        const targetVz = z * this.speed;
+        if (this.input.x !== 0 || this.input.z !== 0) {
+            this.el.body.velocity.x = targetVx;
+            this.el.body.velocity.z = targetVz;
+        } else {
+             this.el.body.velocity.x *= 0.8;
+             this.el.body.velocity.z *= 0.8;
+        }
+        this.el.body.angularVelocity.set(0, 0, 0);
+        this.el.body.quaternion.set(0, 0, 0, 1);
+      }
+    });
+    AFRAME.registerComponent('door-handler', {
+      init: function () {
+        this.el.addEventListener('collide', (e) => {
+          let hitEl = e.detail.body.el;
+          let currentScore = document.getElementById('score').innerText;
+          if (hitEl && hitEl.id === 'door-sala2') {
+              window.location.href = 'sala2.html?score=' + currentScore;
+          }
+          if (hitEl && hitEl.id === 'door-final') {
+              window.location.href = 'final.html?score=' + currentScore;
+          }
+        });
+      }
+    });
+    AFRAME.registerComponent('elevator-logic', {
+      init: function () {
+        this.isMoving = false;
+        this.targetY = 15;
+        this.speed = 2; 
+        let button = document.querySelector('#elevator-button');
+        if(button) {
+            button.addEventListener('collide', (e) => {
+                let hitEl = e.detail.body.el;
+                if (hitEl.id === 'player' && !this.isMoving) {
+                    this.startElevator();
+                    button.setAttribute('color', 'lime');
+                }
+            });
+        }
+      },
+      startElevator: function() {
+          if (!this.el.body) return; 
+          this.isMoving = true;
+          this.el.body.velocity.set(0, this.speed, 0);
+      },
+      tick: function(t, dt) {
+          if (!this.isMoving || !this.el.body) return;
+          let currentY = this.el.object3D.position.y;
+          if (currentY >= this.targetY) {
+              this.isMoving = false;
+              this.el.body.velocity.set(0, 0, 0);
+              this.el.body.position.y = this.targetY;
+              this.el.object3D.position.y = this.targetY;
+          } else {
+              this.el.body.velocity.set(0, this.speed, 0);
+          }
+      }
+    });
+    AFRAME.registerComponent('coin-collector', {
+      init: function () {
+        this.lastImpactTime = 0;
+        this.el.addEventListener('collide', (e) => {
+          let hitEl = e.detail.body.el;
+          if (hitEl && hitEl.classList.contains('coin')) {
+            if (!hitEl.isCollected) {
+               hitEl.isCollected = true;
+               if (this.el.components && this.el.components['sound__coin']) { this.el.components['sound__coin'].playSound(); }
+               setTimeout(() => { if (hitEl.parentNode) { hitEl.parentNode.removeChild(hitEl); } }, 0);
+               let s = document.getElementById("score"); s.innerText = parseInt(s.innerText) + 1;
+            }
+          } else if (hitEl) {
+              let now = Date.now();
+              if (now - this.lastImpactTime > 500) {
+                  if (this.el.components && this.el.components['sound__impact']) { this.el.components['sound__impact'].playSound(); }
+                  this.lastImpactTime = now;
+              }
+          }
+        });
+      }
+    });
+    AFRAME.registerComponent('coin-spawner', {
+      init: function () {
+        const radius = 3;
+        const intervalMs = 5000;
+        const spawn = () => {
+          const center = document.getElementById('model-13-placed');
+          const container = document.getElementById('coins-container'); if (!container) return;
+          let pos = { x: 0, y: 1, z: 0 };
+          if (center && center.object3D) { const wp = new THREE.Vector3(); center.object3D.getWorldPosition(wp); pos.x = wp.x; pos.y = wp.y + 1; pos.z = wp.z; }
+          const angle = Math.random() * Math.PI * 2;
+          const x = pos.x + Math.cos(angle) * radius; const z = pos.z + Math.sin(angle) * radius; const y = pos.y;
+          const e = document.createElement('a-entity'); e.setAttribute('class', 'coin'); e.setAttribute('position', `${x} ${y} ${z}`);
+          e.setAttribute('static-body', 'shape: sphere; sphereRadius: 0.6; isTrigger: true'); e.setAttribute('shadow', 'cast: true');
+          const m = document.createElement('a-gltf-model'); m.setAttribute('src', '#coin-model'); m.setAttribute('scale', '0.1 0.1 0.1'); m.setAttribute('animation', 'property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear');
+          e.appendChild(m); container.appendChild(e);
+        };
+        spawn(); this._i = setInterval(spawn, intervalMs);
+      }, remove: function () { if (this._i) clearInterval(this._i); }
+    });
+    document.addEventListener('DOMContentLoaded', () => { const sc = document.querySelector('a-scene'); if (sc) sc.setAttribute('coin-spawner', ''); });
+  </script>
+</body>
+</html>

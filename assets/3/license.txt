@@ -1,0 +1,11 @@
+Model Information:
+* title:	Minecraft Warden
+* source:	https://sketchfab.com/3d-models/minecraft-warden-91b73626b9524ec7a2012e555709944e
+* author:	BeckBroEYTube (https://sketchfab.com/BeckBroEYTube)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Minecraft Warden" (https://sketchfab.com/3d-models/minecraft-warden-91b73626b9524ec7a2012e555709944e) by BeckBroEYTube (https://sketchfab.com/BeckBroEYTube) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

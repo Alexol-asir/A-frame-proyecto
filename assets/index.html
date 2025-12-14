@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ASIR: Estabilidad FPS</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
+ 
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #hud {
+      position: fixed; top: 20px; left: 20px; z-index: 10;
+      color: #00FF00; font-family: monospace; font-size: 16px;
+      background: rgba(0,0,0,0.5); padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hud">
+    ESTADO: ESTABILIZADO<br>
+    WASD: Mover | ESPACIO: Saltar<br>
+    MONEDAS: <span id="score">0</span>
+  </div>
+
+  <!-- Improved lighting and background color -->
+  <a-scene physics="gravity: -9.8; debug: false" background="color: #222" shadow="type: pcfsoft">
+
+    <a-assets>
+        <!-- COIN SOUND -->
+        <audio id="snd-coin" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"></audio>
+        
+        <!-- JUMP SOUND -->
+        <audio id="snd-jump" src="https://actions.google.com/sounds/v1/cartoon/cartoon_jump.ogg"></audio>
+
+        <!-- COLLISION SOUND -->
+        <audio id="snd-impact" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+        <!-- WALL TEXTURE (Standard Red Brick) -->
+        <img id="tex-wall" src="https://raw.githubusercontent.com/aframevr/sample-assets/master/assets/images/bricks/brick_diffuse.jpg" crossorigin="anonymous">
+        
+        <!-- FLOOR TEXTURE CANVAS (Generated in JS below) -->
+        <canvas id="floor-canvas" width="512" height="512"></canvas>
+    </a-assets>
+
+    <!-- Ambient light for base illumination -->
+    <a-light type="ambient" color="#444"></a-light>
+    <!-- Directional light acting as sun/moon with shadows -->
+    <a-light type="directional" position="-1 4 2" intensity="0.8" castShadow="true"
+             shadow-mapSizeHeight="2048" shadow-mapSizeWidth="2048"></a-light>
+
+    <!-- Floor receiving shadows (Velvet Red Carpet) -->
+    <!-- Uses the canvas texture generated below -->
+    <a-box position="0 0 0" width="50" height="0.1" depth="50" static-body shadow="receive: true"
+           material="src: #floor-canvas; repeat: 50 50; roughness: 1; metalness: 0"></a-box>
+
+    <!-- Museum Walls (Full Platform 50x50) -->
+    <!-- Back Wall -->
+    <a-box position="0 2.5 -25" width="50" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 20 4; roughness: 0.9; color: #FFF; normal-scale: 1 1"></a-box>
+    <!-- Front Wall (with opening) -->
+    <a-box position="-13.5 2.5 25" width="23" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 9 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="13.5 2.5 25" width="23" height="5" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 9 4; roughness: 0.9; color: #FFF"></a-box>
+    <a-box position="0 4 25" width="4" height="2" depth="0.5" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 2 1; roughness: 0.9; color: #FFF"></a-box>
+    <!-- Left Wall -->
+    <a-box position="-25 2.5 0" width="0.5" height="5" depth="50" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 20 4; roughness: 0.9; color: #FFF"></a-box>
+    <!-- Right Wall -->
+    <a-box position="25 2.5 0" width="0.5" height="5" depth="50" static-body shadow="cast: true; receive: true"
+           material="src: #tex-wall; repeat: 20 4; roughness: 0.9; color: #FFF"></a-box>
+
+    <!-- Museum Ceiling -->
+    <a-box position="0 5 0" width="50" height="0.5" depth="50" color="#444" static-body shadow="cast: true; receive: true"></a-box>
+    
+    <!-- Professional Lighting Fixture (Chandelier) -->
+    <a-entity position="0 4 0">
+       <!-- Light Source: Point light for soft, omnidirectional illumination -->
+       <a-light type="point" color="#FFF" intensity="1.5" distance="25" decay="2" castShadow="true"
+                shadow-mapSizeHeight="1024" shadow-mapSizeWidth="1024"></a-light>
+       
+       <!-- Visual Fixture -->
+       <a-cylinder color="#FFD700" height="0.1" radius="0.5" position="0 0.2 0"></a-cylinder>
+       <a-sphere color="#FFF" radius="0.3" position="0 0 0" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+    </a-entity>
+   
+    <!-- Obstacles casting shadows -->
+    <a-box position="-5 0.5 -5" color="red" static-body shadow="cast: true; receive: true"></a-box>
+    <a-box position="5 0.5 -5" color="blue" static-body shadow="cast: true; receive: true"></a-box>
+    <a-box position="0 0.5 -8" color="yellow" static-body shadow="cast: true; receive: true"></a-box>
+
+    <a-entity id="player"
+              position="0 1.6 0"
+              geometry="primitive: cylinder; height: 1.8; radius: 0.5"
+              material="opacity: 0; transparent: true"
+              dynamic-body="shape: cylinder; mass: 70; linearDamping: 0.1"
+              fps-controller
+              coin-collector
+              sound__coin="src: #snd-coin; poolSize: 5"
+              sound__jump="src: #snd-jump"
+              sound__impact="src: #snd-impact"
+              shadow="cast: true">
+       
+        <a-entity camera position="0 0.6 0" look-controls></a-entity>
+    </a-entity>
+
+    <a-entity id="coins-container">
+       <!-- Initial coin with shadow -->
+       <a-sphere class="coin" position="0 1.5 -3" radius="0.3" color="gold"
+                 static-body="shape: sphere; isTrigger: true"
+                 shadow="cast: true"></a-sphere>
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    // === GENERACIÓN DE TEXTURA DE SUELO (CANVAS) ===
+    // Esto asegura que el suelo rojo se vea siempre, sin descargar imagenes externas.
+    window.addEventListener('load', function generateFloorTexture() {
+        var canvas = document.getElementById('floor-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var width = canvas.width;
+        var height = canvas.height;
+
+        // 1. Fill with base Burgundy/Red color
+        ctx.fillStyle = '#800020';
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. Add Noise for "Velvet/Carpet" look
+        for (var x = 0; x < width; x+=2) {
+            for (var y = 0; y < height; y+=2) {
+                // Random variation
+                var noise = Math.random() * 20 - 10; 
+                // Color variation
+                var r = 128 + noise;
+                var g = 0 + Math.abs(noise);
+                var b = 32 + Math.abs(noise);
+                
+                ctx.fillStyle = 'rgb(' + Math.floor(r) + ',' + Math.floor(g) + ',' + Math.floor(b) + ')';
+                ctx.fillRect(x, y, 2, 2);
+            }
+        }
+        // Force update just in case
+        var floorEl = document.querySelector('a-box[material*="floor-canvas"]');
+        if (floorEl && floorEl.components && floorEl.components.material) { 
+            floorEl.components.material.material.map.needsUpdate = true;
+        }
+    });
+
+    // === CONTROLADOR FPS ROBUSTO ===
+    AFRAME.registerComponent('fps-controller', {
+      init: function () {
+        this.input = { x: 0, z: 0, jump: false };
+        // Speed kept at 4 as requested (Human pace)
+        this.speed = 4; 
+        this.jumpForce = 6; 
+
+        // Capturar teclas
+        window.addEventListener('keydown', (e) => {
+          if(e.key === 'w') this.input.z = -1;
+          if(e.key === 's') this.input.z = 1;
+          if(e.key === 'a') this.input.x = -1;
+          if(e.key === 'd') this.input.x = 1;
+          if(e.code === 'Space') this.tryJump();
+        });
+
+        window.addEventListener('keyup', (e) => {
+          if(e.key === 'w' || e.key === 's') this.input.z = 0;
+          if(e.key === 'a' || e.key === 'd') this.input.x = 0;
+        });
+
+        // Ensure angularFactor is zero to prevent tipping
+        this.el.addEventListener('body-loaded', () => {
+           if(this.el.body) {
+             this.el.body.angularFactor.set(0, 0, 0);
+           }
+        });
+      },
+
+      tryJump: function() {
+        if(!this.el.body) return;
+        if(Math.abs(this.el.body.velocity.y) < 0.5) {
+          this.el.body.velocity.y = this.jumpForce;
+          this.el.components['sound__jump'].playSound();
+        }
+      },
+
+      tick: function (t, dt) {
+        if (!this.el.body) return;
+
+        let rotation = this.el.querySelector('[camera]').object3D.rotation.y;
+
+        let x = this.input.x * Math.cos(rotation) + this.input.z * Math.sin(rotation);
+        let z = this.input.z * Math.cos(rotation) - this.input.x * Math.sin(rotation);
+
+        // Smooth movement
+        const targetVx = x * this.speed;
+        const targetVz = z * this.speed;
+        const smoothFactor = 0.1;
+        
+        if (this.input.x !== 0 || this.input.z !== 0) {
+            this.el.body.velocity.x += (targetVx - this.el.body.velocity.x) * smoothFactor;
+            this.el.body.velocity.z += (targetVz - this.el.body.velocity.z) * smoothFactor;
+        } else {
+             this.el.body.velocity.x += (0 - this.el.body.velocity.x) * smoothFactor;
+             this.el.body.velocity.z += (0 - this.el.body.velocity.z) * smoothFactor;
+        }
+       
+        this.el.body.angularVelocity.set(0, 0, 0);
+        this.el.body.quaternion.set(0, 0, 0, 1);
+      }
+    });
+
+    // === RECOLECTOR MEJORADO ===
+    AFRAME.registerComponent('coin-collector', {
+      init: function () {
+        this.lastImpactTime = 0;
+
+        this.el.addEventListener('collide', (e) => {
+          let hitEl = e.detail.body.el;
+          
+          if (hitEl && hitEl.classList.contains('coin')) {
+            if (!hitEl.isCollected) {
+               hitEl.isCollected = true;
+               this.el.components['sound__coin'].playSound();
+               setTimeout(() => {
+                   if (hitEl.parentNode) {
+                       hitEl.parentNode.removeChild(hitEl);
+                   }
+               }, 0);
+               let s = document.getElementById("score");
+               s.innerText = parseInt(s.innerText) + 1;
+               
+               let newX = (Math.random() * 10) - 5; 
+               let newZ = (Math.random() * -10);    
+               
+               let newCoin = document.createElement('a-sphere');
+               newCoin.setAttribute('class', 'coin');
+               newCoin.setAttribute('color', 'gold');
+               newCoin.setAttribute('radius', '0.3');
+               newCoin.setAttribute('position', `${newX} 1.5 ${newZ}`);
+               newCoin.setAttribute('static-body', 'shape: sphere; isTrigger: true');
+               newCoin.setAttribute('shadow', 'cast: true');
+               
+               let container = document.getElementById('coins-container');
+               if(container) {
+                  container.appendChild(newCoin);
+               }
+            }
+          } else if (hitEl) {
+              let now = Date.now();
+              if (now - this.lastImpactTime > 500) {
+                  this.el.components['sound__impact'].playSound();
+                  this.lastImpactTime = now;
+              }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

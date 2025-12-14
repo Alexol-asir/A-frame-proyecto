@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ASIR: Fin de la Experiencia</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #222;
+      color: #00FF00;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 { font-size: 3em; margin-bottom: 20px; }
+    p { font-size: 1.5em; }
+    .score { font-size: 2em; color: gold; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>GRACIAS POR PROBAR</h1>
+  <p>Has completado el recorrido.</p>
+  <p>MONEDAS CONSEGUIDAS: <br><span class="score" id="final-score">0</span></p>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const score = urlParams.get('score') || 0;
+    document.getElementById('final-score').innerText = score;
+  </script>
+</body>
+</html>

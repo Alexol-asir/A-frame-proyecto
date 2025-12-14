@@ -1,0 +1,11 @@
+Model Information:
+* title:	Prince Ralsei - Deltarune
+* source:	https://sketchfab.com/3d-models/prince-ralsei-deltarune-722fdcd1b51c44a6ad00022dae5cbeb4
+* author:	Jesse Ladderson (https://sketchfab.com/gg_tachyon)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Prince Ralsei - Deltarune" (https://sketchfab.com/3d-models/prince-ralsei-deltarune-722fdcd1b51c44a6ad00022dae5cbeb4) by Jesse Ladderson (https://sketchfab.com/gg_tachyon) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)

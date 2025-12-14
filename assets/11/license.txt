@@ -1,0 +1,11 @@
+Model Information:
+* title:	Darien the Paladin, MOBA Character
+* source:	https://sketchfab.com/3d-models/darien-the-paladin-moba-character-4df86b289f6a412d93678488ee0ed598
+* author:	James Rooney Barker (https://sketchfab.com/JamesRooneyBarker)
+
+Model License:
+* license type:	CC-BY-NC-ND-4.0 (http://creativecommons.org/licenses/by-nc-nd/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions can not be distributed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Darien the Paladin, MOBA Character" (https://sketchfab.com/3d-models/darien-the-paladin-moba-character-4df86b289f6a412d93678488ee0ed598) by James Rooney Barker (https://sketchfab.com/JamesRooneyBarker) licensed under CC-BY-NC-ND-4.0 (http://creativecommons.org/licenses/by-nc-nd/4.0/)

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Warcraft Draenei Fanart
+* source:	https://sketchfab.com/3d-models/warcraft-draenei-fanart-067f7702dbaa4ce6b97bca5d15aee6f9
+* author:	PearForceOne (https://sketchfab.com/pear)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Warcraft Draenei Fanart" (https://sketchfab.com/3d-models/warcraft-draenei-fanart-067f7702dbaa4ce6b97bca5d15aee6f9) by PearForceOne (https://sketchfab.com/pear) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

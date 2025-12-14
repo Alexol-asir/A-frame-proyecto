@@ -1,0 +1,11 @@
+Model Information:
+* title:	Bowser Minions
+* source:	https://sketchfab.com/3d-models/bowser-minions-f087c00c693e40c790500b4402307d5e
+* author:	Blueky (https://sketchfab.com/Blueky)
+
+Model License:
+* license type:	CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+* requirements:	Author must be credited. No commercial use.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Bowser Minions" (https://sketchfab.com/3d-models/bowser-minions-f087c00c693e40c790500b4402307d5e) by Blueky (https://sketchfab.com/Blueky) licensed under CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
